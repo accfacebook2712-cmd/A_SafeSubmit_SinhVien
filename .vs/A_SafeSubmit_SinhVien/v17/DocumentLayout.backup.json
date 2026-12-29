@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\accfr\\Documents\\A_SafeSubmit_SinhVien\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\accfr\\Documents\\A_SafeSubmit_SinhVien\\baitaplap2_Nh\u00F3m2_L\u00EA Ho\u00E0ng V\u0169_Nguy\u1EC5n Tr\u1ECDng Nh\u1EA5t Anh_V\u0103n Ho\u00E0ng Long\\app\\admin.py||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:baitaplap2_Nh\u00F3m2_L\u00EA Ho\u00E0ng V\u0169_Nguy\u1EC5n Tr\u1ECDng Nh\u1EA5t Anh_V\u0103n Ho\u00E0ng Long\\app\\admin.py||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "admin.py",
+              "DocumentMoniker": "C:\\Users\\accfr\\Documents\\A_SafeSubmit_SinhVien\\baitaplap2_Nh\u00F3m2_L\u00EA Ho\u00E0ng V\u0169_Nguy\u1EC5n Tr\u1ECDng Nh\u1EA5t Anh_V\u0103n Ho\u00E0ng Long\\app\\admin.py",
+              "RelativeDocumentMoniker": "baitaplap2_Nh\u00F3m2_L\u00EA Ho\u00E0ng V\u0169_Nguy\u1EC5n Tr\u1ECDng Nh\u1EA5t Anh_V\u0103n Ho\u00E0ng Long\\app\\admin.py",
+              "ToolTip": "C:\\Users\\accfr\\Documents\\A_SafeSubmit_SinhVien\\baitaplap2_Nh\u00F3m2_L\u00EA Ho\u00E0ng V\u0169_Nguy\u1EC5n Tr\u1ECDng Nh\u1EA5t Anh_V\u0103n Ho\u00E0ng Long\\app\\admin.py",
+              "RelativeToolTip": "baitaplap2_Nh\u00F3m2_L\u00EA Ho\u00E0ng V\u0169_Nguy\u1EC5n Tr\u1ECDng Nh\u1EA5t Anh_V\u0103n Ho\u00E0ng Long\\app\\admin.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-29T11:13:00.263Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

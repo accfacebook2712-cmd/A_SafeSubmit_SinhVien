@@ -1,0 +1,14 @@
+ID	R?i ro	Tài s?n	Abuse case	L?i	P	T	P*T	X?p h?ng	Bi?n pháp	Tr?ng thái
+R01	SQL injection ? /login và /search	Tài kho?n; CSDL	AC2	V01	3	3	9	Cao	Truy v?n tham s? hóa (Q1)	M?
+R02	??c bài ng??i khác (IDOR) ? /submission	Bài n?p; feedback	AC1	V05	3	3	9	Cao	Ki?m tra s? h?u tr? 404 (Q6; Q7)	M?
+R03	Path traversal ? /download và /submit	T?p h? th?ng; CSDL; mã ngu?n	AC3;AC4	V04;V13	3	3	9	Cao	Tên t?p do server sinh + send_from_directory (Q8)	M?
+R04	Pickle deserialization ? /import (RCE)	Toàn h? th?ng	AC6	V08	2	3	6	Cao	JSON + schema (Q5)	M?
+R05	Format string l? khóa phiên ? /notify	Khóa phiên	AC5	V16	3	3	9	Cao	B? str.format v?i input ng??i dùng (Q11)	M?
+R06	Secret y?u; cookie thi?u c?; debug b?t	Khóa phiên; h? th?ng	AC5;AC7;AC11	V10;V11	3	3	9	Cao	Secret t? môi tr??ng; cookie flags; debug=False (Q3; Q4)	M?
+R07	XSS l?u và ph?n chi?u	Phiên giáo viên	AC7	V02	3	2	6	Cao	Escape ??u ra (Q9)	M?
+R08	MD5 không salt cho m?t kh?u	M?t kh?u	AC2	V03	2	3	6	Cao	B?m scrypt/argon2 có salt (Q2)	M?
+R09	S?a ?i?m qua CSRF; không ki?m tra kho?ng	?i?m	AC8	V06;V09	2	3	6	Cao	CSRF token + ki?m tra 0..max_score (Q10; Q12)	M?
+R10	Race condition ? /submit (TOCTOU)	Bài n?p; h?n m?c n?p	AC4;AC10	V07;V12	2	2	4	Trung bình	UNIQUE + giao d?ch + O_EXCL (Q13)	M?
+R11	CSV injection ? /export	Máy giáo viên	AC9	V14	2	2	4	Trung bình	Ti?n t? ' cho ô b?t ??u b?ng = + - @ (Q12)	M?
+										
+										
