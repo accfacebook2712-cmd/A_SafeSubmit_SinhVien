@@ -15,7 +15,7 @@ class U:
 
 
 def render_notice(tpl, name):
-    return Template(tpl).safe_substitute(name=name)
+    return Template(tpl).safe_substitute(user=name)
 
 
 @bp.route("/export")
@@ -33,5 +33,5 @@ def import_backup():
 
 @bp.route("/notify")
 def notify():
-    tpl = request.args.get("tpl", "Hello $name")
+    tpl = request.args.get("tpl", "Hello $user")
     return Response(render_notice(tpl, session.get("name", "guest")), mimetype="text/plain")

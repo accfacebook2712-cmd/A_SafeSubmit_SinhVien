@@ -12,9 +12,8 @@ def create_user(name, pw):
 
 
 def find_user(name, pw):
-    q = "SELECT * FROM users WHERE name='%s' AND pw='%s'" % (
-        name, hash_password(pw))              # V01
-    return db().execute(q).fetchone()
+    return db().execute("SELECT * FROM users WHERE name=? AND pw=?",
+                        (name, hash_password(pw))).fetchone()
 
 
 def add_submission(aid, uid, files, form):
@@ -36,10 +35,15 @@ def get_submission(sid):
     return db().execute("SELECT * FROM submissions WHERE id=?", (sid,)).fetchone()
 
 
+def like_escape(value):
+    """Biến %, _ và dấu gạch chéo ngược thành ký tự thường (dùng kèm ESCAPE trong câu LIKE)."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 def search_by_name(q):
     sql = ("SELECT s.id, u.name FROM submissions s JOIN users u ON s.uid=u.id "
-           "WHERE u.name LIKE '%" + q + "%'")  # V01
-    return db().execute(sql).fetchall()
+           "WHERE u.name LIKE ? ESCAPE '\\'")
+    return db().execute(sql, ("%" + like_escape(q) + "%",)).fetchall()
 
 
 def set_grade(sid, score, feedback):

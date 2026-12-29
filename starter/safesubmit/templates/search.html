@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<p>Results for: {{ q }}</p>
+<ul>
+{% for r in rows %}<li>{{ r["id"] }} - {{ r["name"] }}</li>
+{% endfor %}</ul>
+{% endblock %}

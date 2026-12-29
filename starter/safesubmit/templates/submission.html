@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ s["filename"] }}</h1>
+<p>{{ s["comment"] or "" }}</p>
+<div>{{ s["feedback"] or "" }}</div>
+{% endblock %}
