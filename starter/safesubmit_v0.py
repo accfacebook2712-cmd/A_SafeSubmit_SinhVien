@@ -9,9 +9,11 @@ from safesubmit.admin import U
 from safesubmit.config import SECRET_KEY, UPLOADS, db_path
 from safesubmit.db import db, init_db
 from safesubmit.submissions import page
+from safesubmit.validators import ValidationError
 
 app = Flask(__name__)
 app.secret_key = SECRET_KEY
+app.register_error_handler(ValidationError, lambda e: (str(e), 400))
 DB = db_path()
 os.makedirs(UPLOADS, exist_ok=True)
 

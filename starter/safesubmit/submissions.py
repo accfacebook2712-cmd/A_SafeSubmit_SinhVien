@@ -2,7 +2,9 @@ from flask import Blueprint, abort, request, send_file, session
 
 from . import services
 from .security import require_login
-from .uploads import file_path
+from .config import UPLOADS
+from .uploads import resolve_inside
+from .validators import ValidationError
 
 bp = Blueprint("submissions", __name__)
 
@@ -28,7 +30,13 @@ def view(sid):
 
 @bp.route("/download")
 def download():
-    return send_file(file_path(request.args["name"]))             # V04
+    try:
+        path = resolve_inside(UPLOADS, request.args.get("name", ""))
+    except ValidationError:
+        abort(404)
+    if not path.is_file():
+        abort(404)
+    return send_file(path, as_attachment=True)
 
 
 @bp.route("/search")

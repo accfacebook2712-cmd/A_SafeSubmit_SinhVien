@@ -1,6 +1,7 @@
 from .db import db
 from .security import hash_password
 from .uploads import save_upload
+from .validators import text_block
 
 
 def create_user(name, pw):
@@ -23,10 +24,10 @@ def add_submission(aid, uid, files, form):
     if n >= 3:                                # V12
         return "limit reached", 429
     f = files["file"]
-    if not save_upload(f):
-        return "exists", 409
+    comment = text_block(form.get("comment", ""))
+    stored = save_upload(f)
     c.execute("INSERT INTO submissions(aid,uid,filename,comment) VALUES(?,?,?,?)",
-              (aid, uid, f.filename, form.get("comment", "")))
+              (aid, uid, stored, comment))
     c.commit()
     return "saved", 200
 

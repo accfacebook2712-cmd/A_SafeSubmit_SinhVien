@@ -1,3 +1,5 @@
+from string import Template
+
 from flask import Blueprint, Response, request, session
 
 from . import services
@@ -10,6 +12,10 @@ bp = Blueprint("admin", __name__)
 class U:
     def __init__(self, name):
         self.name = name
+
+
+def render_notice(tpl, name):
+    return Template(tpl).safe_substitute(name=name)
 
 
 @bp.route("/export")
@@ -27,5 +33,5 @@ def import_backup():
 
 @bp.route("/notify")
 def notify():
-    tpl = request.args.get("tpl", "Hello {user.name}")
-    return tpl.format(user=U(session.get("name", "guest")))       # V16
+    tpl = request.args.get("tpl", "Hello $name")
+    return Response(render_notice(tpl, session.get("name", "guest")), mimetype="text/plain")
